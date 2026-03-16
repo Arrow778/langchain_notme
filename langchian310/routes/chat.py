@@ -242,6 +242,7 @@ def submit_feedback():
     data = request.get_json()
     message_id = data.get('message_id')
     rating = data.get('rating')  # 'up' or 'down'
+    comment = data.get('comment', '').strip()
 
     if not message_id or rating not in ('up', 'down'):
         return jsonify({'code': 400, 'message': '参数错误'}), 400
@@ -257,9 +258,9 @@ def submit_feedback():
     # 更新或创建反馈
     fb = ChatFeedback.query.filter_by(message_id=message_id).first()
     if fb:
-        fb.rating = rating
+        return jsonify({'code': 400, 'message': '您已经对该消息进行过反馈'}), 400
     else:
-        fb = ChatFeedback(message_id=message_id, user_id=current_user.id, rating=rating)
+        fb = ChatFeedback(message_id=message_id, user_id=current_user.id, rating=rating, comment=comment)
         db.session.add(fb)
     db.session.commit()
 

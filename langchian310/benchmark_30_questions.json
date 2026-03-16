@@ -1,0 +1,648 @@
+[
+  {
+    "query": "文档有哪些分类？",
+    "expected_keywords": [
+      "制度流程类",
+      "产品业务类",
+      "技术研发类",
+      "市场运营类"
+    ]
+  },
+  {
+    "query": "普通员工在知识库里有什么权限？",
+    "expected_keywords": [
+      "普通员工",
+      "公开及本部门文档",
+      "编辑个人负责"
+    ]
+  },
+  {
+    "query": "如果发现违规泄露公司机密会有什么处罚？",
+    "expected_keywords": [
+      "违规处理",
+      "损失",
+      "追究责任",
+      "法律责任"
+    ]
+  },
+  {
+    "query": "文档命名有什么规范格式吗？",
+    "expected_keywords": [
+      "文档命名",
+      "【分类】",
+      "版本号",
+      "日期"
+    ]
+  },
+  {
+    "query": "知识库更新有什么时效性要求？",
+    "expected_keywords": [
+      "时效性原则",
+      "3个工作日",
+      "更新对应文档"
+    ]
+  },
+  {
+    "query": "公司知识库适用的范围是哪些人？",
+    "expected_keywords": [
+      "在职员工",
+      "实习生",
+      "外部合作人员"
+    ]
+  },
+  {
+    "query": "对于产品业务类的文档包含哪些内容？",
+    "expected_keywords": [
+      "产品业务类",
+      "产品介绍",
+      "功能说明",
+      "竞品分析"
+    ]
+  },
+  {
+    "query": "涉密文档可以任意转发吗？",
+    "expected_keywords": [
+      "涉密文档",
+      "严禁私自转发",
+      "截图外传"
+    ]
+  },
+  {
+    "query": "知识库管理员的具体职责是什么？",
+    "expected_keywords": [
+      "管理员",
+      "整体知识库维护",
+      "权限分配",
+      "违规内容处理"
+    ]
+  },
+  {
+    "query": "修改重要文档之前应该怎么做？",
+    "expected_keywords": [
+      "旧版存档",
+      "避免误操作",
+      "丢失信息"
+    ]
+  },
+  {
+    "query": "新员工入职第一天需要办哪些手续？",
+    "expected_keywords": [
+      "入职手续",
+      "发放工号",
+      "企业微信",
+      "权限账号"
+    ]
+  },
+  {
+    "query": "员工入职后必须学习哪些文档？",
+    "expected_keywords": [
+      "员工手册",
+      "保密协议",
+      "岗位职责说明书"
+    ]
+  },
+  {
+    "query": "请假申请的流程是怎样的？",
+    "expected_keywords": [
+      "请假流程",
+      "OA系统提交",
+      "考勤"
+    ]
+  },
+  {
+    "query": "入职前两周遇到问题找谁沟通？",
+    "expected_keywords": [
+      "部门导师",
+      "指定导师带教"
+    ]
+  },
+  {
+    "query": "如果我要报销费用，需要走什么流程？",
+    "expected_keywords": [
+      "报销流程",
+      "上传票据",
+      "在线审批"
+    ]
+  },
+  {
+    "query": "电脑需要设置离开锁屏吗？",
+    "expected_keywords": [
+      "密码",
+      "开机密码",
+      "自动锁屏"
+    ]
+  },
+  {
+    "query": "公司的日常沟通主要用什么工具？",
+    "expected_keywords": [
+      "日常沟通",
+      "企业IM",
+      "邮件"
+    ]
+  },
+  {
+    "query": "领用显示器或者其他设备找哪个部门？",
+    "expected_keywords": [
+      "资产领用",
+      "行政登记",
+      "定期盘点"
+    ]
+  },
+  {
+    "query": "加班怎么申请才有效？",
+    "expected_keywords": [
+      "加班申请",
+      "提前",
+      "系统提交",
+      "审批"
+    ]
+  },
+  {
+    "query": "如果在公司捡到陌生U盘可以插到电脑上看看吗？",
+    "expected_keywords": [
+      "安全须知",
+      "陌生U盘",
+      "可疑链接"
+    ]
+  },
+  {
+    "query": "什么是公司的绝密信息？",
+    "expected_keywords": [
+      "绝密信息",
+      "核心机密",
+      "源码",
+      "限制访问"
+    ]
+  },
+  {
+    "query": "公司规定的密码复杂度要求是什么？",
+    "expected_keywords": [
+      "密码复杂度",
+      "字母",
+      "数字",
+      "符号",
+      "定期更换"
+    ]
+  },
+  {
+    "query": "废弃的公司文件可以扔垃圾桶吗？",
+    "expected_keywords": [
+      "废弃文件",
+      "粉碎",
+      "删除",
+      "不可随意丢弃"
+    ]
+  },
+  {
+    "query": "如果要把内部文件发给外部人员需要做哪些处理？",
+    "expected_keywords": [
+      "外发文件",
+      "审批",
+      "脱敏",
+      "敏感信息"
+    ]
+  },
+  {
+    "query": "可以在工作电脑上安装私人软件吗？",
+    "expected_keywords": [
+      "办公设备",
+      "禁止安装不明软件",
+      "工作使用"
+    ]
+  },
+  {
+    "query": "怎么在系统里导出数据分析？",
+    "expected_keywords": [
+      "导出",
+      "设置",
+      "数据管理",
+      "Excel",
+      "PDF"
+    ]
+  },
+  {
+    "query": "刚付款完大概多久能开通服务？",
+    "expected_keywords": [
+      "购买",
+      "开通服务",
+      "工作日内开通"
+    ]
+  },
+  {
+    "query": "售后热线什么时间段可以打？",
+    "expected_keywords": [
+      "售后服务时间",
+      "工作日",
+      "9:00-18:00"
+    ]
+  },
+  {
+    "query": "开发票的话电子发票要几天才能收到？",
+    "expected_keywords": [
+      "申请开票",
+      "电子发票",
+      "工作日发出"
+    ]
+  },
+  {
+    "query": "如果账号一直显示登录失败怎么办？",
+    "expected_keywords": [
+      "登录失败",
+      "账号密码",
+      "网络正常",
+      "联系客服解锁"
+    ]
+  },
+  {
+    "query": "AI Agent Forum 平台的核心框架是什么？",
+    "expected_keywords": [
+      "核心框架",
+      "Flask",
+      "轻量级",
+      "微内核架构"
+    ]
+  },
+  {
+    "query": "平台使用的数据库及版本是什么？",
+    "expected_keywords": [
+      "数据库",
+      "MySQL 8.0",
+      "关系型数据库",
+      "ACID事务"
+    ]
+  },
+  {
+    "query": "前端交互技术主要包含哪些？",
+    "expected_keywords": [
+      "前端技术",
+      "jQuery",
+      "AJAX",
+      "SSE",
+      "DOM动态渲染"
+    ]
+  },
+  {
+    "query": "平台集成的AI模型是什么？",
+    "expected_keywords": [
+      "AI模型",
+      "DeepSeek",
+      "阿里云",
+      "DeepSeek-V3.2"
+    ]
+  },
+  {
+    "query": "AI流式对话采用的核心技术是什么？",
+    "expected_keywords": [
+      "流式对话",
+      "SSE",
+      "服务器发送事件",
+      "打字机效果"
+    ]
+  },
+  {
+    "query": "用户密码采用哪种加密方式？",
+    "expected_keywords": [
+      "密码加密",
+      "双重加密",
+      "RSA",
+      "bcrypt",
+      "加盐哈希"
+    ]
+  },
+  {
+    "query": "平台的架构模式是什么？",
+    "expected_keywords": [
+      "架构模式",
+      "MVT",
+      "Model-View-Template",
+      "解耦"
+    ]
+  },
+  {
+    "query": "普通用户可使用的核心功能有哪些？",
+    "expected_keywords": [
+      "普通用户",
+      "注册登录",
+      "文章发布",
+      "AI问答",
+      "点赞收藏",
+      "关注"
+    ]
+  },
+  {
+    "query": "管理员的核心权限包括什么？",
+    "expected_keywords": [
+      "管理员",
+      "数据统计",
+      "用户权限管理",
+      "内容审核",
+      "删除违规内容"
+    ]
+  },
+  {
+    "query": "发布文章时封面和附件的大小限制是什么？",
+    "expected_keywords": [
+      "文章发布",
+      "封面限制",
+      "8MB",
+      "附件限制",
+      "5MB",
+      "最多5个"
+    ]
+  },
+  {
+    "query": "AI问答模块支持哪些特性？",
+    "expected_keywords": [
+      "AI问答",
+      "多轮对话",
+      "上下文关联",
+      "历史记录查询",
+      "流式响应"
+    ]
+  },
+  {
+    "query": "数据库中用户表（users）的核心字段有哪些？",
+    "expected_keywords": [
+      "users表",
+      "用户ID",
+      "用户名",
+      "密码",
+      "邮箱",
+      "头像",
+      "管理员标识"
+    ]
+  },
+  {
+    "query": "文章表（posts）中标记是否为草稿的字段是什么？",
+    "expected_keywords": [
+      "posts表",
+      "is_draft",
+      "草稿标识",
+      "1为草稿"
+    ]
+  },
+  {
+    "query": "平台的安全防护机制包含哪些？",
+    "expected_keywords": [
+      "安全防护",
+      "参数防注入",
+      "SQL注入防护",
+      "XSS防护",
+      "权限管控"
+    ]
+  },
+  {
+    "query": "登录接口的请求方法和核心参数是什么？",
+    "expected_keywords": [
+      "登录接口",
+      "POST",
+      "/api/login",
+      "username",
+      "password（RSA加密）"
+    ]
+  },
+  {
+    "query": "注册时用户名重复会返回什么结果？",
+    "expected_keywords": [
+      "用户注册",
+      "用户名重复",
+      "409冲突",
+      "Username already exists"
+    ]
+  },
+  {
+    "query": "获取AI对话历史的接口是什么？",
+    "expected_keywords": [
+      "对话历史",
+      "/api/chat/history",
+      "GET请求",
+      "user_id"
+    ]
+  },
+  {
+    "query": "点赞功能的实现逻辑是什么？",
+    "expected_keywords": [
+      "点赞功能",
+      "Toggle切换",
+      "likes表",
+      "避免重复点赞",
+      "新增/删除记录"
+    ]
+  },
+  {
+    "query": "平台支持的浏览器兼容性有哪些？",
+    "expected_keywords": [
+      "兼容性",
+      "Chrome",
+      "Firefox",
+      "Edge",
+      "iPadOS",
+      "Android"
+    ]
+  },
+  {
+    "query": "系统的性能指标要求是什么？",
+    "expected_keywords": [
+      "性能指标",
+      "首屏加载≤500ms",
+      "并发访问",
+      "首字节延迟≤1s"
+    ]
+  },
+  {
+    "query": "文件上传后存储的目录路径是什么？",
+    "expected_keywords": [
+      "文件存储",
+      "/static/uploads/covers",
+      "/static/uploads/attachments"
+    ]
+  },
+  {
+    "query": "修改个人信息的接口和请求方法是什么？",
+    "expected_keywords": [
+      "修改个人信息",
+      "/api/user",
+      "PUT请求",
+      "头像",
+      "邮箱",
+      "密码"
+    ]
+  },
+  {
+    "query": "删除他人文章的权限限制是什么？",
+    "expected_keywords": [
+      "删除文章",
+      "作者",
+      "管理员",
+      "普通用户无权限",
+      "403错误"
+    ]
+  },
+  {
+    "query": "平台未适配的场景是什么？",
+    "expected_keywords": [
+      "系统不足",
+      "超大型社区",
+      "高流量场景",
+      "扩容优化"
+    ]
+  },
+  {
+    "query": "未来优化方向包含哪些内容？",
+    "expected_keywords": [
+      "未来展望",
+      "多AI模型切换",
+      "Redis缓存",
+      "移动端适配",
+      "第三方登录"
+    ]
+  },
+  {
+    "query": "开发平台使用的核心工具是什么？",
+    "expected_keywords": [
+      "开发工具",
+      "VSCode",
+      "PostMan",
+      "Python 3.10",
+      "JMeter"
+    ]
+  },
+  {
+    "query": "硬件开发环境的配置要求是什么？",
+    "expected_keywords": [
+      "硬件环境",
+      "AMD R9 8940HX",
+      "16GB DDR4",
+      "1TB SSD",
+      "Windows 11"
+    ]
+  },
+  {
+    "query": "SSE技术在平台中的作用是什么？",
+    "expected_keywords": [
+      "SSE技术",
+      "流式数据传输",
+      "AI回复实时推送",
+      "打字机特效",
+      "降低延迟"
+    ]
+  },
+  {
+    "query": "RSA加密在密码传输中的流程是什么？",
+    "expected_keywords": [
+      "RSA加密",
+      "获取公钥",
+      "/api/auth/public-key",
+      "PKCS#1 v1.5填充",
+      "Base64密文"
+    ]
+  },
+  {
+    "query": "文章列表接口支持哪些筛选条件？",
+    "expected_keywords": [
+      "文章列表",
+      "/api/posts",
+      "分页",
+      "搜索",
+      "分类筛选",
+      "作者筛选"
+    ]
+  },
+  {
+    "query": "平台的核心数据库表有哪些？",
+    "expected_keywords": [
+      "数据库表",
+      "users",
+      "posts",
+      "chat_messages",
+      "likes",
+      "favorites",
+      "replies"
+    ]
+  },
+  {
+    "query": "AI对话模块发送消息的接口是什么？",
+    "expected_keywords": [
+      "发送AI消息",
+      "/api/chat/send",
+      "POST",
+      "content参数",
+      "SSE响应"
+    ]
+  },
+  {
+    "query": "附件下载接口的核心逻辑是什么？",
+    "expected_keywords": [
+      "附件下载",
+      "/api/download/<type>/<file>",
+      "send_from_directory",
+      "强制下载"
+    ]
+  },
+  {
+    "query": "平台抵御SQL注入的方式是什么？",
+    "expected_keywords": [
+      "SQL注入防护",
+      "参数化查询",
+      "避免直接拼接SQL"
+    ]
+  },
+  {
+    "query": "用户关注功能的接口是什么？",
+    "expected_keywords": [
+      "关注功能",
+      "/api/users/<user_id>/follow",
+      "POST",
+      "target_id"
+    ]
+  },
+  {
+    "query": "文章热度排序的权重计算规则是什么？",
+    "expected_keywords": [
+      "热度排序",
+      "浏览量（0.1）",
+      "点赞（0.2）",
+      "收藏（0.45）",
+      "评论（0.25）"
+    ]
+  },
+  {
+    "query": "系统测试包含哪些核心类型？",
+    "expected_keywords": [
+      "系统测试",
+      "功能测试",
+      "性能测试",
+      "安全测试",
+      "兼容性测试"
+    ]
+  },
+  {
+    "query": "并发访问测试中支持多少用户同时访问？",
+    "expected_keywords": [
+      "并发测试",
+      "10用户",
+      "持续5分钟",
+      "无请求失败"
+    ]
+  },
+  {
+    "query": "平台的响应式布局适配哪些设备？",
+    "expected_keywords": [
+      "响应式布局",
+      "平板",
+      "PC",
+      "移动端（轻微适配问题）"
+    ]
+  },
+  {
+    "query": "Flask蓝图（Blueprint）的作用是什么？",
+    "expected_keywords": [
+      "Blueprint",
+      "模块解耦",
+      "身份认证",
+      "文章处理",
+      "AI聊天",
+      "后台管理"
+    ]
+  }
+]

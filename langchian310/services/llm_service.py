@@ -18,9 +18,9 @@ class LLMService:
         return {
             "api_key": current_app.config.get("DEEPSEEK_API_KEY", ""),
             "base_url": current_app.config.get(
-                "DEEPSEEK_BASE_URL", "https://api.deepseek.com"
+                "DEEPSEEK_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1/"
             ),
-            "model": current_app.config.get("DEEPSEEK_MODEL", "deepseek-chat"),
+            "model": current_app.config.get("DEEPSEEK_MODEL", "qwen-plus"),
         }
 
     def build_rag_prompt(self, question, context_chunks, chat_history=None):
@@ -47,17 +47,16 @@ class LLMService:
             else "没有找到相关的知识库文档。"
         )
 
-        system_prompt = f"""你是一个企业知识库助手，请根据以下知识库内容回答用户的问题。
+        system_prompt = f"""你是一个企业知识库智能助手。请**严格且仅根据**以下所提供的知识库片段来回答用户的问题。
 
 ==== 知识库内容 ====
 {context}
 ==== 知识库内容结束 ====
 
 回答要求：
-1. 优先根据知识库内容回答问题
-2. 如果知识库中没有相关信息，请明确告知用户
-3. 回答要准确、简洁、有条理
-4. 如果需要，可以对知识库内容进行合理的总结和整理
+1. **绝对忠于原文**：必须并且只能基于上述【知识库内容】进行回答，不要编造，也不要使用你的先验知识回答与内部业务无关的问题。
+2. **拒绝回答的底线**：如果知识库片段中**完全没有**提及用户所问的内容，请明确回复：“抱歉，当前的知识库文档中没有关于此问题的相关信息。”，绝对不要试图自己生成答案！！！
+3. **精准简洁**：回答要准确、简洁、有条理。
 """
 
         messages = [{"role": "system", "content": system_prompt}]
@@ -83,7 +82,13 @@ class LLMService:
             str: 流式返回的文本片段
         """
         config = self._get_api_config()
-        url = f"{config['base_url']}/v1/chat/completions"
+        
+        # 处理可能的 base_url 重复拼接问题
+        base_url = config['base_url'].rstrip('/')
+        if base_url.endswith('/v1'):
+            url = f"{base_url}/chat/completions"
+        else:
+            url = f"{base_url}/v1/chat/completions"
 
         headers = {
             "Authorization": f"Bearer {config['api_key']}",
@@ -94,7 +99,7 @@ class LLMService:
             "model": config["model"],
             "messages": messages,
             "stream": True,
-            "temperature": 0.7,
+            "temperature": 0.1,
             "max_tokens": 2048,
         }
 
@@ -141,7 +146,13 @@ class LLMService:
             str: 完整的回答文本
         """
         config = self._get_api_config()
-        url = f"{config['base_url']}/v1/chat/completions"
+        
+        # 处理可能的 base_url 重复拼接问题
+        base_url = config['base_url'].rstrip('/')
+        if base_url.endswith('/v1'):
+            url = f"{base_url}/chat/completions"
+        else:
+            url = f"{base_url}/v1/chat/completions"
 
         headers = {
             "Authorization": f"Bearer {config['api_key']}",
@@ -152,7 +163,7 @@ class LLMService:
             "model": config["model"],
             "messages": messages,
             "stream": False,
-            "temperature": 0.7,
+            "temperature": 0.1,
             "max_tokens": 2048,
         }
 

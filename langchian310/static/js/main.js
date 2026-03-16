@@ -2,6 +2,25 @@
 let currentSessionId = null;
 let currentChatController = null;
 
+// 主题切换功能
+const savedTheme = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    // 通知Echarts需要重新渲染(如果在这页面上)
+    if (typeof echartInstances !== 'undefined') {
+        setTimeout(() => {
+            // Echarts 适配主题的简单思路是重新加载数据或者刷新实例
+            if (typeof loadStats === 'function') loadStats();
+        }, 100);
+    }
+}
+
 // 判断当前用户是否为管理员（读取后端注入的 data-role 属性）
 function isAdmin() {
     const appContainer = document.querySelector('.app-container');
@@ -263,8 +282,10 @@ function appendMessage(role, content, sources = null, messageId = null, feedback
         console.error("Markdown 解析错误:", e);
     }
 
+    const userAvatarText = document.querySelector('.user-info .user-avatar') ? document.querySelector('.user-info .user-avatar').textContent.trim() : 'U';
+
     let html = `
-        <div class="message-avatar">${role === 'user' ? '👤' : '🤖'}</div>
+        <div class="message-avatar">${role === 'user' ? userAvatarText : '🤖'}</div>
         <div class="message-content">
             <div class="markdown-body">${parsedContent}</div>
     `;
@@ -278,15 +299,24 @@ function appendMessage(role, content, sources = null, messageId = null, feedback
     if (role === 'assistant' && messageId) {
         const upActive = feedback === 'up' ? 'active' : '';
         const downActive = feedback === 'down' ? 'active' : '';
+        const disabledAttr = feedback ? 'disabled' : '';
 
         html += `
             <div class="feedback-actions">
-                <button class="feedback-btn up ${upActive}" onclick="submitFeedback(${messageId}, 'up', event.currentTarget)" title="有帮助">
+                <button class="feedback-btn up ${upActive}" ${disabledAttr} onclick="submitFeedback(${messageId}, 'up', event.currentTarget)" title="有帮助">
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
                 </button>
-                <button class="feedback-btn down ${downActive}" onclick="submitFeedback(${messageId}, 'down', event.currentTarget)" title="没帮助">
+                <button class="feedback-btn down ${downActive}" ${disabledAttr} onclick="submitFeedback(${messageId}, 'down', event.currentTarget)" title="没帮助">
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/></svg>
                 </button>
+            </div>
+            <div class="feedback-input-container" id="feedback-input-${messageId}">
+                <textarea placeholder="为了更好地帮助我们优化，请简单描述一下原因..." class="feedback-textarea" rows="2"></textarea>
+                <div class="feedback-actions-row">
+                    <span class="feedback-status" id="feedback-status-${messageId}"></span>
+                    <button class="btn btn-primary btn-sm" onclick="submitActualFeedback(${messageId}, 'down', this)">提交反馈</button>
+                    <button class="btn btn-cancel btn-sm" onclick="cancelFeedback(${messageId})">取消</button>
+                </div>
             </div>
         `;
     }
@@ -452,6 +482,14 @@ async function sendMessage() {
                         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/></svg>
                     </button>
                 </div>
+                <div class="feedback-input-container" id="feedback-input-${realMessageId}">
+                    <textarea placeholder="为了更好地帮助我们优化，请简单描述一下原因..." class="feedback-textarea" rows="2"></textarea>
+                    <div class="feedback-actions-row">
+                        <span class="feedback-status" id="feedback-status-${realMessageId}"></span>
+                        <button class="btn btn-primary btn-sm" onclick="submitActualFeedback(${realMessageId}, 'down', this)">提交反馈</button>
+                        <button class="btn btn-cancel btn-sm" onclick="cancelFeedback(${realMessageId})">取消</button>
+                    </div>
+                </div>
             `;
             assistantMsgDiv.querySelector('.message-content').insertAdjacentHTML('beforeend', feedbackHtml);
         }
@@ -479,22 +517,104 @@ async function sendMessage() {
 }
 
 async function submitFeedback(messageId, rating, btn) {
+    if (rating === 'down') {
+        const inputContainer = document.getElementById(`feedback-input-${messageId}`);
+        if (inputContainer) {
+            inputContainer.style.display = 'block';
+            inputContainer.querySelector('textarea').focus();
+        }
+    } else {
+        await submitActualFeedback(messageId, 'up', btn);
+    }
+}
+
+function cancelFeedback(messageId) {
+    const inputContainer = document.getElementById(`feedback-input-${messageId}`);
+    if (inputContainer) {
+        inputContainer.classList.add('closing');
+        setTimeout(() => {
+            inputContainer.style.display = 'none';
+            inputContainer.classList.remove('closing');
+            inputContainer.querySelector('textarea').value = '';
+            const statusEl = document.getElementById(`feedback-status-${messageId}`);
+            if(statusEl) {
+                statusEl.textContent = '';
+                statusEl.className = 'feedback-status';
+            }
+        }, 280);
+    }
+}
+
+async function submitActualFeedback(messageId, rating, btn) {
+    let comment = '';
+    let statusEl = null;
+
+    if (rating === 'down') {
+        const inputContainer = document.getElementById(`feedback-input-${messageId}`);
+        if (inputContainer) {
+            comment = inputContainer.querySelector('textarea').value.trim();
+            statusEl = document.getElementById(`feedback-status-${messageId}`);
+
+            if (!comment) {
+                if(statusEl) {
+                    statusEl.textContent = '请填写反馈原因！';
+                    statusEl.className = 'feedback-status error';
+                }
+                return;
+            }
+            if(statusEl) {
+                statusEl.textContent = '提交中...';
+                statusEl.className = 'feedback-status';
+            }
+            if(btn) btn.disabled = true;
+        }
+    }
+
     try {
         const response = await fetch('/api/chat/feedback', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message_id: messageId, rating: rating })
+            body: JSON.stringify({ message_id: messageId, rating: rating, comment: comment })
         });
         const data = await response.json();
 
         if (data.code === 200) {
+            if(statusEl) {
+                statusEl.textContent = '反馈成功！感谢您的建议。';
+                statusEl.className = 'feedback-status success';
+            }
             // 更新 UI 状态
-            const parent = btn.parentElement;
-            parent.querySelectorAll('.feedback-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            let targetBtn = btn;
+            if (rating === 'down') {
+                targetBtn = document.querySelector(`#msg-${messageId} .feedback-btn.down`);
+                setTimeout(() => {
+                    cancelFeedback(messageId); // 隐藏输入框
+                    if(btn) btn.disabled = false;
+                }, 1200);
+            }
+
+            if (targetBtn) {
+                const parent = targetBtn.parentElement;
+                parent.querySelectorAll('.feedback-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.disabled = true;
+                });
+                targetBtn.classList.add('active');
+            }
+        } else {
+            if(statusEl) {
+                statusEl.textContent = data.message || '反馈失败';
+                statusEl.className = 'feedback-status error';
+            }
+            if (btn) btn.disabled = false;
         }
     } catch (e) {
         console.error("提交反馈失败:", e);
+        if(statusEl) {
+            statusEl.textContent = '网络错误，请重试';
+            statusEl.className = 'feedback-status error';
+        }
+        if (btn) btn.disabled = false;
     }
 }
 

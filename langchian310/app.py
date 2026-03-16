@@ -78,6 +78,15 @@ def create_app():
 
         return render_template("admin.html")
 
+    @app.route("/dashboard", strict_slashes=False)
+    def dashboard_page():
+        if not current_user.is_authenticated:
+            return redirect(url_for("page_login"))
+        if not current_user.is_admin:
+            return redirect(url_for("index"))
+
+        return render_template("dashboard.html")
+
     # 确保上传目录存在
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 

@@ -36,6 +36,33 @@
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ===== 浅色主题 ===== */
+[data-theme='light'] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-input: #f1f5f9;
+    --bg-hover: #e2e8f0;
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-hover: rgba(0, 0, 0, 0.15);
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* 主题图标显示控制 */
+[data-theme='light'] .moon-icon { display: none; }
+[data-theme='light'] .sun-icon { display: block; }
+:root:not([data-theme='light']) .sun-icon { display: none; }
+:root:not([data-theme='light']) .moon-icon { display: block; }
+
 /* ===== 全局样式 ===== */
 * {
     margin: 0;
@@ -47,6 +74,7 @@ body {
     font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
     line-height: 1.6;
     overflow: hidden;
     height: 100vh;
@@ -467,11 +495,12 @@ body {
 }
 
 .sidebar-footer {
-    padding: 12px 16px;
+    padding: 12px;
     border-top: 1px solid var(--border-color);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bg-secondary);
 }
 
 .user-info {
@@ -498,9 +527,29 @@ body {
     font-weight: 500;
 }
 
-.sidebar-actions {
+.sidebar-actions-top {
     display: flex;
-    gap: 4px;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.sidebar-user-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 4px;
+}
+
+.sidebar-user-bottom .user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-user-bottom .user-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* ===== 主内容区 ===== */
@@ -1057,14 +1106,97 @@ body {
     background: rgba(248, 113, 113, 0.1);
 }
 
+.feedback-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: transparent !important;
+}
+
 .source-tag svg {
     flex-shrink: 0;
     opacity: 0.7;
 }
 
+/* 反馈输入框 */
+.feedback-input-container {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    animation: feedbackSlideDown 0.3s ease;
+    transform-origin: top;
+}
+
+.feedback-input-container.closing {
+    animation: feedbackSlideUp 0.3s ease forwards;
+}
+
+@keyframes feedbackSlideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes feedbackSlideUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+[data-theme='light'] .feedback-input-container {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.feedback-textarea {
+    width: 100%;
+    border-radius: 6px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    resize: vertical;
+    font-family: inherit;
+    font-size: 13px;
+    transition: var(--transition);
+    outline: none;
+}
+
+.feedback-textarea:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.feedback-actions-row {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.feedback-status {
+    margin-right: auto;
+    font-size: 12px;
+}
+.feedback-status.success { color: var(--success); }
+.feedback-status.error { color: var(--error); }
+
+.feedback-actions-row .btn-sm {
+    padding: 4px 12px;
+    font-size: 12px;
+    min-height: 28px;
+}
+.feedback-actions-row .btn-cancel {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+.feedback-actions-row .btn-cancel:hover {
+    background: var(--border-color);
+}
+
 /* 输入区域 */
 .input-area {
-    padding: 16px 20%;
+    padding: 16px 10%;
     background: linear-gradient(to top, var(--bg-primary) 80%, transparent);
 }
 
